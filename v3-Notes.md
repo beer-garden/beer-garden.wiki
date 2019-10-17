@@ -1,0 +1,5 @@
+# Notes
+This page is going to be very loosely organized. I figured this was probably better than 100 sticky notes all over the place :smile:
+
+* We could probably get remove `RequestTemplate` as a top-level model. The only real difference with a `Request` is that it's a subset of fields, and that's something we could handle at serialization time.
+* I really want to remove the `System` reference from the `Command` model. We have to jump through a lot of hoops to make that work correctly and it's bad. If we do this we need to remove the commands HTTP endpoint, which we wanted to do anyway (but keep the page on the UI - that's useful to people).
