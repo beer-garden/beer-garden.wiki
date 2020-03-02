@@ -8,3 +8,5 @@ This page is going to be very loosely organized. I figured this was probably bet
 * We should look into what happens when events are replayed or sent out of order to parents/children
 
 Do we ever use the actual values for the brewtils Events enum? If so they shouldn't be modified from v2 -> v3.
+
+We need to figure out how to query regarding namespaces. Specifically, we need to decide what the behavior should be if a query does not include a namespace query parameter. Does that mean that the namespace field should be empty (as in, return the query result across ALL namespaces) or should we default the namespace query parameter to the garden default?
