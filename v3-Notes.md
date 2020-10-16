@@ -1,6 +1,11 @@
 # Notes
 This page is going to be very loosely organized. I figured this was probably better than 100 sticky notes all over the place :smile:
 
+## Things that were in v2 that won't be in v3 (at least to start)
+* Users / Roles / Permissions
+* Event Publishing (to rabbit, mongo)
+
+
 TODOS:
 * The event handlers need `event.error is False` checks so they don't generate their own errors
 * Error logging from the http entry point is being eaten
