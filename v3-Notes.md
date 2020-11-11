@@ -23,3 +23,13 @@ We need to figure out how to query regarding namespaces. Specifically, we need t
 
 
 If a request has a parent that a particular garden does not know about it should be treated as a top-level request.
+
+
+---------
+
+Stuff to put in the upgrade guide:
+- Local plugin logging: streams are not captured by default anymore
+- Local plugin: only entry point is required in beer.conf
+- PUBLISH_HOSTNAME config change
+- Explain all the removed stuff (event publishing, users/roles/login)
+- You need a static site server (nginx)
