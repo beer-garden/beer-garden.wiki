@@ -48,3 +48,16 @@ The `command_view.js` controller defines a function `generateSF`. This will ask 
 
 The builder will look at different aspects of the Command definition to make the schema/form. There are "standard" controls that [Angular SchemaForm](http://schemaform.io/), provides. However, Beergarden needed additional function not provided by that library, so the [Addons](https://github.com/beer-garden/angular-schema-form-addons) were developed. This is where the frontend implementation of the dynamic choices lives.
 
+#### Addons
+The choices directive is defined in `directives/dynamic-choices.js`, and the two templates that use it are `templates/select.html` and `templates/typeahead.html`.
+
+A ton of the stuff in the directive definition is purely to work with/around how Angular SchemaForm expects to do things. That's not really worth diving into, so instead I'll just say: in the new UI things should populate and validate correctly.
+
+The important parts here are:
+
+`populateTitleMap`: This is called to populate the list of choices - what is shown in the select or typeahead dropdown. This needs to be called whenever any OTHER parameter this one depends on changes. This returns a promise that is chained to call either `finalizeTitleMap` (on success) or `handleError` (on failure).
+`finalizeTitleMap`: This takes the results of `populateTitleMap` and puts them in the right spot so they actually show up.
+
+One important piece that's annoying: `populateTitleMap` needs to be able to create a Beer-garden Request. Rather than re-implement this logic inside of addons, we expect a specific function, `createRequestWrapper`, to be present on the scope. This will be used to create the actual request.
+
+So to bottom-line: The new choices implementation needs to be able to populate lists
