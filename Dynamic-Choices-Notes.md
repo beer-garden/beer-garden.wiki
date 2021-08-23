@@ -19,10 +19,6 @@ This dictionary will be used to construct a Choices model which will be assigned
 * `value`: The original value passed to the `@parameter` decorator
 * `details`: The parsed dictionary.
 
-More on the value/details thing later.
-
-
-
 
 More on the value/details:
 If we have this definition:
@@ -35,7 +31,11 @@ If we have this definition:
 )
 ```
 
-This 
+The "value" will be "get_choices_with_argument(key=${index})" (the "raw" value) but "details" will be this (the "parsed" value, aka what Beergarden actually uses):
+
+```
+{'name': 'get_choices_with_argument', 'args': [('key', 'index')]}
+```
 
 ### UI
 
@@ -55,9 +55,12 @@ A ton of the stuff in the directive definition is purely to work with/around how
 
 The important parts here are:
 
-`populateTitleMap`: This is called to populate the list of choices - what is shown in the select or typeahead dropdown. This needs to be called whenever any OTHER parameter this one depends on changes. This returns a promise that is chained to call either `finalizeTitleMap` (on success) or `handleError` (on failure).
+`populateTitleMap`: This is called to populate the list of choices - what is shown in the select or typeahead dropdown. This needs to be called whenever any parameter this one depends on changes. Typically this is another parameter, but support was recently added for a self-dependent parameter (#439). This returns a promise that is chained to call either `finalizeTitleMap` (on success) or `handleError` (on failure).
 `finalizeTitleMap`: This takes the results of `populateTitleMap` and puts them in the right spot so they actually show up.
 
 One important piece that's annoying: `populateTitleMap` needs to be able to create a Beer-garden Request. Rather than re-implement this logic inside of addons, we expect a specific function, `createRequestWrapper`, to be present on the scope. This will be used to create the actual request.
 
-So to bottom-line: The new choices implementation needs to be able to populate lists
+So to bottom-line: The new choices implementation needs to be able to:
+- Watch for changes to any parameter value that's used to construct the choices list
+- When that watch fires, either query a URL or create a Beergarden Request using the new values
+- When that's done, use the return value to re-populate the list of acceptable choices
